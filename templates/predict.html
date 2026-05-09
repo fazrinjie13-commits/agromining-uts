@@ -1,0 +1,87 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{{ t['predict_title'] }}</h1>
+        <p>{{ t['predict_subtitle'] }}</p>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="content-card">
+        <h2 class="form-title">{{ t['soil_params'] }}</h2>
+        <form action="/predict" method="POST">
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>Nitrogen (N)</label>
+                    <input type="number" step="any" name="n" required placeholder="0-140" value="{{ inputs.n if inputs else '' }}">
+                </div>
+                <div class="input-group">
+                    <label>Phosphorus (P)</label>
+                    <input type="number" step="any" name="p" required placeholder="0-145" value="{{ inputs.p if inputs else '' }}">
+                </div>
+                <div class="input-group">
+                    <label>Potassium (K)</label>
+                    <input type="number" step="any" name="k" required placeholder="0-205" value="{{ inputs.k if inputs else '' }}">
+                </div>
+                <div class="input-group">
+                    <label>{{ t['temp'] }} (°C)</label>
+                    <input type="number" step="any" name="temp" required placeholder="8-45" value="{{ inputs.temp if inputs else '' }}">
+                </div>
+                <div class="input-group">
+                    <label>{{ t['hum'] }} (%)</label>
+                    <input type="number" step="any" name="hum" required placeholder="14-100" value="{{ inputs.hum if inputs else '' }}">
+                </div>
+                <div class="input-group">
+                    <label>Soil pH</label>
+                    <input type="number" step="any" name="ph" required placeholder="3-10" value="{{ inputs.ph if inputs else '' }}">
+                </div>
+                <div class="input-group" style="grid-column: 1 / -1;">
+                    <label>{{ t['rain'] }} (mm)</label>
+                    <input type="number" step="any" name="rain" required placeholder="20-300" value="{{ inputs.rain if inputs else '' }}">
+                </div>
+            </div>
+            <button type="submit" class="btn-primary">{{ t['execute_btn'] }}</button>
+        </form>
+
+        {% if result %}
+        <div class="result-display animate">
+            <!-- Header khusus print -->
+            <div class="print-report-header">
+                <h1>{{ t['brand'] }} REPORT</h1>
+                <p>{{ t['print_header_p'] }}</p>
+            </div>
+
+            <span class="result-badge">{{ t['result_badge'] }}</span>
+            <div class="result-text">{{ result }}</div>
+            
+            <div class="print-only-data">
+                <h3>{{ t['print_context'] }}</h3>
+                <p><strong>{{ t['soil_n'] }}:</strong> {{ inputs.n }} mg/kg</p>
+                <p><strong>{{ t['soil_p'] }}:</strong> {{ inputs.p }} mg/kg</p>
+                <p><strong>{{ t['soil_k'] }}:</strong> {{ inputs.k }} mg/kg</p>
+                <p><strong>{{ t['temp'] }}:</strong> {{ inputs.temp }} °C</p>
+                <p><strong>{{ t['hum'] }}:</strong> {{ inputs.hum }} %</p>
+                <p><strong>{{ t['rain'] }}:</strong> {{ inputs.rain }} mm</p>
+            </div>
+
+            <p style="color: var(--text-muted);">{{ t['result_p'].format(result)|safe }}</p>
+            
+            <div style="margin-top: 1.5rem; display: flex; justify-content: center; gap: 1rem;">
+                <button class="btn-primary" style="width: auto; background: var(--bg-page); color: var(--text-main); border: 1px solid var(--border);" onclick="window.print()">
+                    <i class="fas fa-print"></i> {{ t['print_btn'] }}
+                </button>
+                <button class="btn-primary" style="width: auto;" onclick="location.href='/history'">
+                    <i class="fas fa-history"></i> {{ t['view_log_btn'] }}
+                </button>
+            </div>
+
+            <div class="print-footer">
+                {{ t['print_footer'] }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

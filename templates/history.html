@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{{ t['history_title'] }}</h1>
+        <p>{{ t['history_subtitle'] }}</p>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="content-card" style="padding: 0; overflow: hidden;">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>{{ t['table_time'] }}</th>
+                        <th>N</th>
+                        <th>P</th>
+                        <th>K</th>
+                        <th>{{ t['temp'] }}</th>
+                        <th>{{ t['hum'] }}</th>
+                        <th>pH</th>
+                        <th>{{ t['rain'] }}</th>
+                        <th>{{ t['table_recommendation'] }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pred in predictions %}
+                    <tr>
+                        <td style="color: var(--text-muted); font-size: 0.8rem;">{{ pred.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ "%.1f"|format(pred.n_value) }}</td>
+                        <td>{{ "%.1f"|format(pred.p_value) }}</td>
+                        <td>{{ "%.1f"|format(pred.k_value) }}</td>
+                        <td>{{ "%.1f"|format(pred.temperature) }}°</td>
+                        <td>{{ "%.1f"|format(pred.humidity) }}%</td>
+                        <td>{{ "%.1f"|format(pred.ph) }}</td>
+                        <td>{{ "%.1f"|format(pred.rainfall) }}mm</td>
+                        <td>
+                            <span class="status-dot"></span>
+                            <span style="font-weight: 600; color: var(--text-main);">{{ pred.prediction_result.upper() }}</span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 4rem; color: var(--text-muted);">
+                            <i class="fas fa-folder-open" style="font-size: 2rem; display: block; margin-bottom: 1rem; opacity: 0.5;"></i>
+                            {{ t['no_data'] }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

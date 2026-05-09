@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="max-width: 450px; margin: 6rem auto; padding: 0 5%;">
+    <div class="content-card animate">
+        <h2 class="form-title" style="text-align: center; border-left: none; padding-left: 0;">{{ t['auth_title'] }}</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">{{ t['auth_subtitle'] }}</p>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div style="background: #FEE2E2; color: #B91C1C; padding: 0.75rem; border-radius: 8px; margin-bottom: 1rem; font-size: 0.875rem;">
+                        <i class="fas fa-exclamation-circle"></i> {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="/login" method="POST">
+            <div class="input-group" style="margin-bottom: 1.5rem;">
+                <label>Username</label>
+                <input type="text" name="username" required placeholder="Enter username">
+            </div>
+            <div class="input-group" style="margin-bottom: 2rem;">
+                <label>Password</label>
+                <input type="password" name="password" required placeholder="Enter password">
+            </div>
+            <button type="submit" class="btn-primary">{{ t['login_btn'] }}</button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="/" style="color: var(--text-muted); font-size: 0.875rem; text-decoration: none;">
+                <i class="fas fa-arrow-left"></i> {{ t['return_site'] }}
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

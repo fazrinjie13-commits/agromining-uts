@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroMining | Monitoring Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-microchip"></i> {{ t['brand'] }}
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">{{ t['nav_overview'] }}</a></li>
+                <li><a href="/predict">{{ t['nav_predict'] }}</a></li>
+                {% if session.get('logged_in') %}
+                <li><a href="/admin">{{ t['nav_admin'] }}</a></li>
+                {% endif %}
+            </ul>
+            <div class="user-profile">
+                <!-- Language Switcher -->
+                <div style="display: flex; gap: 0.5rem; margin-right: 1.5rem; font-size: 0.8rem; font-weight: 600;">
+                    <a href="/set-lang/id" style="text-decoration: none; color: {{ 'var(--primary)' if current_lang == 'id' else 'var(--text-muted)' }};">ID</a>
+                    <span style="color: var(--border);">|</span>
+                    <a href="/set-lang/en" style="text-decoration: none; color: {{ 'var(--primary)' if current_lang == 'en' else 'var(--text-muted)' }};">EN</a>
+                </div>
+                
+                <div style="color: inherit;">
+                    <span>{{ t['status'] }}: <strong style="color: var(--primary);">{{ t['status_active'] }}</strong></span>
+                </div>
+                <i class="fas fa-user-circle" style="font-size: 1.5rem; color: {{ 'var(--primary)' if session.get('logged_in') else 'var(--text-muted)' }};"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2024 AGROMINING Platform. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{{ t['hero_title'] }}</h1>
+        <p>{{ t['hero_subtitle'] }}</p>
+    </div>
+    <div style="display: flex; gap: 1rem;">
+        <button class="btn-primary" style="width: auto; padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="location.href='/predict'">
+            <i class="fas fa-plus"></i> {{ t['new_analysis'] }}
+        </button>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="card">
+        <div class="card-title">
+            <span>{{ t['stat_total'] }}</span>
+            <i class="fas fa-chart-bar" style="color: var(--primary);"></i>
+        </div>
+        <div class="card-value">1,284</div>
+        <div style="font-size: 0.75rem; color: #10B981; margin-top: 0.5rem;">
+            <i class="fas fa-arrow-up"></i> +12% {{ t['stat_growth'] }}
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-title">
+            <span>{{ t['stat_accuracy'] }}</span>
+            <i class="fas fa-bullseye" style="color: var(--accent-orange);"></i>
+        </div>
+        <div class="card-value">98.5%</div>
+        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">
+            {{ t['stat_based'] }}
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-title">
+            <span>{{ t['stat_crops'] }}</span>
+            <i class="fas fa-seedling" style="color: var(--primary);"></i>
+        </div>
+        <div class="card-value">7 {{ t['stat_varieties'] }}</div>
+        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">
+            {{ t['stat_varieties'] }} in current dataset
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-title">
+            <span>{{ t['stat_health'] }}</span>
+            <i class="fas fa-check-circle" style="color: #10B981;"></i>
+        </div>
+        <div class="card-value">{{ t['stat_stable'] }}</div>
+        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">
+            Latency: 24ms
+        </div>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="content-card">
+        <h2 class="form-title">{{ t['insight_title'] }}</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
+            <div>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                    {{ t['insight_p'] }}
+                </p>
+                <ul style="list-style: none; display: grid; gap: 1rem;">
+                    <li style="display: flex; gap: 1rem; align-items: center;">
+                        <i class="fas fa-check" style="color: var(--primary);"></i>
+                        <span>{{ t['insight_1'] }}</span>
+                    </li>
+                    <li style="display: flex; gap: 1rem; align-items: center;">
+                        <i class="fas fa-check" style="color: var(--primary);"></i>
+                        <span>{{ t['insight_2'] }}</span>
+                    </li>
+                    <li style="display: flex; gap: 1rem; align-items: center;">
+                        <i class="fas fa-check" style="color: var(--primary);"></i>
+                        <span>{{ t['insight_3'] }}</span>
+                    </li>
+                </ul>
+                <a href="/predict" class="btn-primary" style="display: inline-block; width: auto; margin-top: 2rem; text-decoration: none;">{{ t['launch_btn'] }}</a>
+            </div>
+            <div style="background: #F3F4F6; border-radius: 12px; height: 300px; display: flex; align-items: center; justify-content: center;">
+                 <i class="fas fa-project-diagram" style="font-size: 5rem; color: #D1D5DB;"></i>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

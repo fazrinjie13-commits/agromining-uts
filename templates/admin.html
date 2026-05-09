@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{{ t['admin_title'] }}</h1>
+        <p>{{ t['admin_subtitle'] }}</p>
+    </div>
+    <div>
+        <a href="/logout" class="btn-primary" style="background: #EF4444; width: auto; padding: 0.5rem 1.5rem;">
+            <i class="fas fa-sign-out-alt"></i> {{ t['logout'] }}
+        </a>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="card">
+        <div class="card-title">{{ t['admin_entries'] }}</div>
+        <div class="card-value">{{ stats.total_predictions }}</div>
+    </div>
+    <div class="card">
+        <div class="card-title">{{ t['admin_uptime'] }}</div>
+        <div class="card-value">99.9%</div>
+    </div>
+    <div class="card">
+        <div class="card-title">{{ t['admin_security'] }}</div>
+        <div class="card-value" style="color: var(--primary);">{{ t['admin_encrypted'] }}</div>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="content-card" style="padding: 0; overflow: hidden;">
+        <div style="padding: 1.5rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+            <h2 style="font-size: 1.1rem; font-weight: 600;">{{ t['recent_activity'] }}</h2>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">{{ t['showing_last'] }}</span>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>{{ t['table_time'] }}</th>
+                        <th>Parameters (N|P|K)</th>
+                        <th>{{ t['table_recommendation'] }}</th>
+                        <th>{{ t['actions'] }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pred in stats.recent_activity %}
+                    <tr>
+                        <td style="font-size: 0.8rem; color: var(--text-muted);">{{ pred.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ "%.0f"|format(pred.n_value) }} | {{ "%.0f"|format(pred.p_value) }} | {{ "%.0f"|format(pred.k_value) }}</td>
+                        <td>
+                            <span class="status-dot"></span>
+                            <strong>{{ pred.prediction_result.upper() }}</strong>
+                        </td>
+                        <td>
+                            <a href="/admin/delete/{{ pred.id }}" onclick="return confirm('{{ t['confirm_delete'] }}')" style="color: #EF4444; text-decoration: none; font-size: 0.8rem;">
+                                <i class="fas fa-trash"></i> {{ t['delete'] }}
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 3rem;">{{ t['no_data'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
